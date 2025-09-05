@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Horoscope & Quotes</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; background: #f9f9f9; }
+  h1 { color: #ff6600; }
+  h2 { color: #2e8b57; margin-top: 40px; }
+  select, button { padding: 10px; margin: 10px; font-size: 16px; cursor: pointer; }
+  #result, #quote { margin-top: 20px; font-size: 18px; color: #333; max-width: 600px; margin-left:auto; margin-right:auto; }
+</style>
+</head>
+<body>
+<h1>Daily Horoscope & Quotes</h1>
+
+<h2>Horoscope</h2>
+<select id="zodiac">
+  <option value="aries">Aries</option>
+  <option value="taurus">Taurus</option>
+  <option value="gemini">Gemini</option>
+  <option value="cancer">Cancer</option>
+  <option value="leo">Leo</option>
+  <option value="virgo">Virgo</option>
+  <option value="libra">Libra</option>
+  <option value="scorpio">Scorpio</option>
+  <option value="sagittarius">Sagittarius</option>
+  <option value="capricorn">Capricorn</option>
+  <option value="aquarius">Aquarius</option>
+  <option value="pisces">Pisces</option>
+</select>
+<button onclick="getHoroscope()">Get Horoscope</button>
+<div id="result">Your daily horoscope will appear here.</div>
+
+<h2>Motivational Quote</h2>
+<button onclick="getQuote()">Get Quote</button>
+<div id="quote">Click the button to see your daily motivational quote!</div>
+
+<script>
+function getHoroscope() {
+    const zodiac = document.getElementById("zodiac").value;
+    const url = `https://aztro.sameerkumar.website/?sign=${zodiac}&day=today`;
+    fetch(url, { method: "POST" })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("result").innerHTML = `
+        <strong>${zodiac.toUpperCase()}</strong><br>
+        ${data.description}<br><br>
+        Mood: ${data.mood} | Lucky Number: ${data.lucky_number} | Color: ${data.color}
+        `;
+    })
+    .catch(err => {
+        document.getElementById("result").innerHTML = "Error fetching horoscope. Try again!";
+    });
+}
+
+function getQuote() {
+    fetch('https://type.fit/api/quotes')
+    .then(response => response.json())
+    .then(data => {
+        const randomIndex = Math.floor(Math.random() * data.length);
+        const quote = data[randomIndex];
+        document.getElementById("quote").innerHTML = `
+        "${quote.text}" <br><br> — ${quote.author ? quote.author : "Unknown"}
+        `;
+    })
+    .catch(err => {
+        document.getElementById("quote").innerHTML = "Error fetching quote. Try again!";
+    });
+}
+</script>
+</body>
+</html>
